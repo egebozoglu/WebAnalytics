@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>EgeBozoglu.WebAnalytics</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>Nazif Ege Bozoglu</Authors>
+    <Description>Lightweight first-party web analytics for ASP.NET Core with an embedded JavaScript tracker and a storage-independent callback.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>analytics;aspnetcore;tracking;privacy;blazor</PackageTags>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/egebozoglu/WebAnalytics</RepositoryUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="Tracking/tracker.js" LogicalName="WebAnalytics.tracker.js" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

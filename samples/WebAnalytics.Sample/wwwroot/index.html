@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WebAnalytics | Local playground</title>
+  <link rel="stylesheet" href="/demo.css">
+  <script src="/analytics/tracker.js" referrerpolicy="no-referrer" defer></script>
+  <script src="/demo.js" defer></script>
+</head>
+<body>
+  <header><strong><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10M11 20V3M19 20V7" stroke="#137759" stroke-width="5"/></svg> WebAnalytics</strong><span>LOCAL PLAYGROUND</span></header>
+  <main>
+    <h1>Inspect an event</h1>
+    <p>Start tracking, try an action and inspect the data your .NET callback received.</p>
+    <div class="grid">
+      <section>
+        <div class="line"><h2>Tracker</h2><span id="state" role="status">Stopped</span></div>
+        <button id="toggle">Start tracking</button>
+        <p>Starting creates a session in this tab. Stopping clears its ID. The local event history stays visible.</p>
+        <hr>
+        <h2>Try an action</h2>
+        <button id="marked" data-analytics-event="pricing_clicked" disabled>Click a marked button</button>
+        <button id="purchase" disabled>Send a sample purchase</button>
+        <button id="route" disabled>Change SPA route</button>
+        <p>Current path <code id="path"></code></p>
+      </section>
+      <section class="feed">
+        <div class="line"><h2>Received events</h2><span id="count"></span></div>
+        <p id="message">Waiting for the first event.</p>
+        <div id="events"></div>
+      </section>
+    </div>
+    <article>
+      <span>SCROLL DEPTH</span>
+      <h2>Scroll down to trigger milestones</h2>
+      <p>As the bottom of your viewport passes 25%, 50%, 75% and 100% of the document, the tracker sends each milestone once per page. Scroll back up to inspect the results.</p>
+      <h2>How the sample works</h2>
+      <p>The marked button has a single HTML attribute. The tracker reads its event name without collecting button text or form values.</p>
+      <pre>&lt;button data-analytics-event="pricing_clicked"&gt;View pricing&lt;/button&gt;</pre>
+      <p>The purchase button sends a custom event. Prices here are sample telemetry. Always verify purchases on your server.</p>
+      <pre>webAnalytics.track("purchase", {
+    productId: "PRD-001",
+    amount: 149.99,
+    currency: "USD"
+});</pre>
+      <p>Changing routes ends the previous visible interval and opens a new page view. Switch tabs and come back to see how background time is excluded.</p>
+      <a href="#top">Back to events ↑</a>
+    </article>
+  </main>
+</body>
+</html>
