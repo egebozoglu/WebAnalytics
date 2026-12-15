@@ -4,6 +4,16 @@ Collect first-party web analytics in ASP.NET Core and choose where each event go
 
 **.NET 10** · **MIT** · **Preview** · Uses the ASP.NET Core shared framework. No database, external script host or JavaScript build step is required.
 
+## Install
+
+Run this command in your ASP.NET Core project.
+
+```sh
+dotnet add package EgeBozoglu.WebAnalytics --version 0.1.0-preview.1
+```
+
+[NuGet package](https://www.nuget.org/packages/EgeBozoglu.WebAnalytics/0.1.0-preview.1) · [Source code](https://github.com/egebozoglu/WebAnalytics) · [Architecture](https://github.com/egebozoglu/WebAnalytics/blob/main/docs/Architecture.md)
+
 ## Try the sample
 
 From the repository root, with the .NET 10 SDK installed, run the following command.
@@ -12,19 +22,9 @@ From the repository root, with the .NET 10 SDK installed, run the following comm
 dotnet run --project samples/WebAnalytics.Sample
 ```
 
-Open [the local playground](http://127.0.0.1:5180/?utm_source=demo). Select **Start tracking**, then **Send a sample purchase**. Expand the `custom / purchase` row to inspect the callback payload. Try changing routes, scrolling and switching tabs.
+Open `http://127.0.0.1:5180/?utm_source=demo` in a browser. Select **Start tracking**, then **Send a sample purchase**. Expand the `custom / purchase` row to inspect the callback payload. Try changing routes, scrolling and switching tabs.
 
 The sample keeps the latest 30 events in memory and polls a local endpoint to display them. All local visitors share that list. Restarting clears it. Keep the sample on loopback and use synthetic data.
-
-## Install
-
-For a local preview, put the package in a directory named `packages` next to your application project and run the command from that project.
-
-```sh
-dotnet add package EgeBozoglu.WebAnalytics --version 0.1.0-preview.1 --source ./packages
-```
-
-When using a configured feed that already contains the package, omit `--source ./packages`.
 
 ## Register and map
 
@@ -156,5 +156,7 @@ Names and property keys start with an ASCII letter and allow letters, digits, pe
 dotnet build WebAnalytics.sln -c Release
 dotnet pack src/WebAnalytics/WebAnalytics.csproj -c Release -o ./artifacts
 ```
+
+To install a local build in a separate application, append `--source /absolute/path/to/artifacts` to the install command.
 
 See `docs/Architecture.md` in the source tree for the file guide and manual checks. Licensed under MIT.

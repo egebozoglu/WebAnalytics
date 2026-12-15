@@ -10,6 +10,8 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>analytics;aspnetcore;tracking;privacy;blazor</PackageTags>
+    <PackageProjectUrl>https://github.com/egebozoglu/WebAnalytics</PackageProjectUrl>
+    <PackageReleaseNotes>First preview for ASP.NET Core 10. Collect page views, marked clicks, scroll milestones, visible time and custom events through an async callback.</PackageReleaseNotes>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/egebozoglu/WebAnalytics</RepositoryUrl>
   </PropertyGroup>
